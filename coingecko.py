@@ -22,6 +22,30 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+
+def _load_dotenv():
+    """Load COINGECKO_* keys from a .env file next to this module (stdlib only).
+
+    The README flow is `cp .env.example .env` then paste the key, so the
+    client must honour that file — environment variables still win.
+    """
+    env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    try:
+        with open(env_path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, _, value = line.partition("=")
+                key, value = key.strip(), value.strip().strip('"').strip("'")
+                if key.startswith("COINGECKO_") and value:
+                    os.environ.setdefault(key, value)
+    except OSError:
+        pass
+
+
+_load_dotenv()
+
 PUBLIC_BASE = "https://api.coingecko.com/api/v3"
 PRO_BASE = "https://pro-api.coingecko.com/api/v3"
 
