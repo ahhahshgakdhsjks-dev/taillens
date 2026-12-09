@@ -91,9 +91,13 @@ financial advice.** Each memo lists every factor with its points.
 
 ## Screenshots
 
-> TODO before submit (2–4 required by the listing): capture the web UI
-> (ecosystem table + a check memo) and one CLI `brief` run. See
-> `../SUBMIT-CHECKLIST.md`.
+![TailLens web UI — Solana ecosystem table, live CoinGecko data](screenshots/01-web-ecosystem.png)
+
+![TailLens web UI — due-diligence check for Jito, 45/100 CAUTION](screenshots/02-web-check-jito.png)
+
+![TailLens CLI — daily brief](screenshots/03-cli-brief.png)
+
+![TailLens CLI — onchain check for Wrapped SOL, 70/100 WATCH](screenshots/04-cli-onchain.png)
 
 ## Attribution
 
