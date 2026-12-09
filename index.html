@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TailLens — Solana Long-Tail Due-Diligence Agent</title>
+<meta name="description" content="TailLens turns live CoinGecko data into plain-language due-diligence memos for Solana long-tail tokens. Built for the Long Tail hackathon (Superteam + CoinGecko).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🔍 TailLens</h1>
+    <p class="tag">Solana long-tail due-diligence agent · every number traceable to live CoinGecko data</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="sol-card">
+    <h2>Solana (SOL) — live</h2>
+    <div id="sol" class="big">Loading live SOL price…</div>
+    <p class="src">Source: CoinGecko <code>GET /simple/price?ids=solana</code></p>
+  </section>
+
+  <section class="card">
+    <h2>Due-diligence check</h2>
+    <p>Type a coin name, symbol or CoinGecko id (e.g. <code>solana</code>, <code>jito</code>, <code>pyth</code>). TailLens fetches live market data + the 30-day chart and scores it with a transparent formula — no invented numbers.</p>
+    <form id="check-form">
+      <input id="query" type="text" placeholder="e.g. jito" autocomplete="off" required>
+      <button type="submit">Run check</button>
+    </form>
+    <div id="memo" class="memo"><p class="muted">No check run yet. Try <b>solana</b> or <b>jito</b>.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Solana ecosystem — top coins by market cap</h2>
+    <p class="muted">Stablecoins excluded. Click a row to run a due-diligence check on it.</p>
+    <div class="table-scroll"><table id="eco">
+      <thead><tr><th>#</th><th>Coin</th><th>Price</th><th>24h</th><th>7d</th><th>MCap</th><th>24h Vol</th></tr></thead>
+      <tbody><tr><td colspan="7">Loading…</td></tr></tbody>
+    </table></div>
+    <p class="src">Source: CoinGecko <code>GET /coins/markets?category=solana-ecosystem</code></p>
+  </section>
+
+  <section class="card">
+    <h2>Trending now</h2>
+    <ol id="trending"><li>Loading…</li></ol>
+    <p class="src">Source: CoinGecko <code>GET /search/trending</code></p>
+  </section>
+
+  <section class="card">
+    <h2>How TailLens scores (transparent formula)</h2>
+    <p>Start at 50 (neutral). Size up to +15, liquidity up to +15/−10, 30-day stability up to +10/−15, momentum shock up to −10, distance from ATH up to +5/−10, supply overhang up to +5/−5. Full formula in <code>scoring.py</code>. Scores are TailLens' own computation — not CoinGecko fields, not financial advice.</p>
+    <p><b>Onchain mode (needs API key):</b> with the free Analyst key, the CLI also checks a Solana token by contract address — GT Score, mint/freeze authority, top pools and holder concentration. <code>python3 agent.py onchain &lt;address&gt;</code></p>
+  </section>
+
+  <footer>
+    <p>Market data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Built for Long Tail: a CoinGecko API Hackathon on Solana (Superteam Earn) · Dec 2026</p>
+    <p class="muted">TailLens scores are computed by TailLens from public CoinGecko data. They are not financial advice.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
