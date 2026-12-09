@@ -1,7 +1,13 @@
 /* TailLens web UI — keyless CoinGecko public API only. Never put an API key in client code. */
 const BASE = "https://api.coingecko.com/api/v3";
 const STABLES = new Set(["tether", "usd-coin", "dai", "usds", "ethena-usde",
-  "first-digital-usd", "paypal-usd", "true-usd", "frax"]);
+  "first-digital-usd", "paypal-usd", "true-usd", "frax",
+  "global-dollar", "ondo-us-dollar-yield", "circle-usyc", "usd1-wlfi",
+  "blackrock-usd-institutional-digital-liquidity-fund", "ethena-staked-usde",
+  "usdg", "usdy"]);
+// Stable/RWA coins that slip through by id — filter by symbol too.
+const STABLE_SYMBOLS = new Set(["USDT", "USDC", "DAI", "USDS", "USDE", "SUSDE",
+  "FDUSD", "PYUSD", "TUSD", "FRAX", "USDG", "USDY", "USYC", "USD1", "BUIDL"]);
 const $ = (s) => document.querySelector(s);
 
 async function cg(path) {
@@ -76,7 +82,7 @@ async function loadSol() {
 async function loadEco() {
   try {
     const rows = (await cg("/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=50&page=1&price_change_percentage=24h,7d"))
-      .filter((r) => !STABLES.has(r.id));
+      .filter((r) => !STABLES.has(r.id) && !STABLE_SYMBOLS.has((r.symbol || "").toUpperCase()));
     $("#eco tbody").innerHTML = rows.slice(0, 15).map((r, i) =>
       `<tr data-id="${r.id}" data-name="${r.name}"><td>${i + 1}</td><td><b>${r.name}</b> <span class="muted">${r.symbol.toUpperCase()}</span></td>
       <td>$${Number(r.current_price).toLocaleString(undefined, { maximumSignificantDigits: 6 })}</td>
